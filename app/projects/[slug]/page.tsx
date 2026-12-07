@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cover from "../../_components/Cover";
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <div className="page">
       <Header />
       <main className="detail">
-        <Link href="/#work" className="back">← Back to work</Link>
+        <Link href="/projects" className="back">← All projects</Link>
 
         <section className="detail-head">
           <div className="detail-cover">
@@ -50,14 +51,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <div>
             <h1>{p.title}</h1>
+            {p.context && <p className="detail-context">{p.context}</p>}
             <p className="detail-summary">{p.summary}</p>
             {p.website && (
               <a className="btn" href={p.website.href} target="_blank" rel="noreferrer">
-                Visit {p.website.label} ↗
+                {p.website.label} ↗
               </a>
             )}
           </div>
         </section>
+
+        {p.images?.length ? (
+          <section className="gallery">
+            {p.images.map((img) => (
+              <figure key={img.src}>
+                <Image src={img.src} alt={img.alt} width={1600} height={1051} sizes="(max-width: 720px) 100vw, 1080px" />
+              </figure>
+            ))}
+          </section>
+        ) : null}
 
         {(meta.length > 0 || p.stack?.length) && (
           <section className="detail-meta">

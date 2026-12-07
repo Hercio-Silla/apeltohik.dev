@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Avatar from "./_components/Avatar";
-import Cover from "./_components/Cover";
 import Footer from "./_components/Footer";
 import Header from "./_components/Header";
 import PixelField from "./_components/PixelField";
+import ProjectGrid from "./_components/ProjectGrid";
 import { person, projects } from "./_data/content";
 
 export default function Home() {
@@ -32,19 +32,11 @@ export default function Home() {
         </section>
 
         <section id="work" className="work">
-          <h2 className="section-title">Selected work</h2>
-          <div className="grid">
-            {projects.map((p) => (
-              <Link key={p.slug} href={`/projects/${p.slug}`} className="tile">
-                <Cover p={p} />
-                <div className="tile-hover">
-                  <span className="tile-title">{p.title}</span>
-                  <span className="tile-short">{p.short}</span>
-                  <span className="tile-cta">View project →</span>
-                </div>
-              </Link>
-            ))}
+          <div className="section-head">
+            <h2 className="section-title">Selected work</h2>
+            <Link href="/projects" className="more">All projects →</Link>
           </div>
+          <ProjectGrid items={projects.slice(0, 4)} />
         </section>
       </main>
 
