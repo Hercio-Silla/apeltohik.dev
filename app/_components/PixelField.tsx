@@ -55,7 +55,7 @@ export default function PixelField() {
           const tt = still ? 0 : t * 0.0004;
           const wave =
             (Math.sin(x * 0.17 + tt) + Math.sin(y * 0.21 - tt * 1.3 + x * 0.06) + Math.sin((x + y) * 0.09 + tt * 0.7)) / 3;
-          const base = Math.max(0, wave) * 0.22 + (seed[i] < 0.04 ? 0.08 : 0);
+          const base = Math.max(0, wave) * 0.22 + (seed[i] < 0.04 ? 0.08 : 0) + (seed[i] < 0.035 ? 0.35 : 0);
 
           // Pointer glow + ripples.
           let target = 0;
@@ -68,10 +68,10 @@ export default function PixelField() {
           }
           heat[i] += (target - heat[i]) * (target > heat[i] ? 0.35 : 0.06);
 
-          const a = Math.min(0.6, base + heat[i] * 0.55);
+          const hot = seed[i] < 0.035 || (seed[i] < 0.12 && heat[i] > 0.3);
+          const a = Math.min(hot ? 0.9 : 0.6, base + heat[i] * 0.55);
           if (a < 0.02) continue;
           const s = SIZE + heat[i] * 5;
-          const hot = seed[i] < 0.03 && heat[i] > 0.25;
           ctx.fillStyle = `rgba(${hot ? RED : BUTTER}, ${a})`;
           ctx.fillRect(px - s / 2, py - s / 2, s, s);
         }

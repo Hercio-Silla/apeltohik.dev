@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "Healder",
     short: "An app I built with my friends for Challenge 3 at the Apple Developer Academy.", // TODO
     summary: "An app I built with my friends for Challenge 3 at the Apple Developer Academy.", // TODO
-    cover: "butter",
+    cover: "red",
     icon: "heart",
     // TODO: year, role, deliverables, stack, challenge, impact
   },
