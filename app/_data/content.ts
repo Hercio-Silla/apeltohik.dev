@@ -72,7 +72,8 @@ export type Project = {
   title: string;
   short: string; // shown on hover
   summary: string; // top of the project page
-  cover: "red" | "butter" | "marine";
+  cover: "red" | "butter" | "marine"; // fallback colour when there is no image
+  coverImage?: string; // tall 3:4 image for the project card
   icon: "keys" | "mic" | "croc" | "heart";
   context?: string;
   year?: string;
@@ -89,6 +90,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "kotek",
+    coverImage: "/projects/kotek/cover.jpg",
     title: "Kotek",
     short: "A digital partner for learning Balinese gangsa.",
     summary:
@@ -120,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "healder",
+    coverImage: "/projects/healder/cover.jpg",
     title: "Healder",
     short: "Connects parents and their children to manage health reminders and stay in touch through video calls.",
     summary:
@@ -144,6 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: "melodash",
+    coverImage: "/projects/melodash/cover.jpg",
     title: "Melodash",
     short: "A karaoke battle that scores how well your face matches the feeling of the song.",
     summary:
@@ -173,6 +177,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lafaek",
+    coverImage: "/projects/lafaek/cover.jpg",
     title: "Lafaek",
     short: "Helps Timorese learn and practise English words and phrases through Tetun, and the other way round.",
     summary:

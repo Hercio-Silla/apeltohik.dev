@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Project } from "../_data/content";
 
 // Pixel icons for project covers. "#" = filled pixel.
@@ -59,6 +60,14 @@ export function PixelIcon({ icon, className }: { icon: Project["icon"]; classNam
 }
 
 export default function Cover({ p }: { p: Project }) {
+  if (p.coverImage) {
+    return (
+      <div className="cover cover-photo">
+        <Image src={p.coverImage} alt="" fill sizes="(max-width: 960px) 50vw, 300px" />
+        <span className="cover-label">{p.title}</span>
+      </div>
+    );
+  }
   return (
     <div className={`cover cover-${p.cover}`}>
       <PixelIcon icon={p.icon} className="cover-icon" />

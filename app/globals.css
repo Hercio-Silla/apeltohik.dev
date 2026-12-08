@@ -97,6 +97,10 @@ a { color: inherit; text-decoration: none; }
 .cover-red { background: var(--red); color: var(--butter); }
 .cover-butter { background: var(--butter); color: var(--marine); }
 .cover-marine { background: var(--marine); color: var(--butter); }
+.cover-photo { background: var(--marine); }
+.cover-photo img { object-fit: cover; }
+.cover-label { position: absolute; left: 12px; bottom: 12px; background: var(--marine); color: var(--butter);
+  font-family: var(--font-pixel); font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--butter); }
 .cover-icon { width: 46%; height: auto; }
 .cover-title { font-family: var(--font-pixel); font-size: clamp(18px, 1.8vw, 24px); }
 
