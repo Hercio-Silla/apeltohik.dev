@@ -134,7 +134,7 @@ export const projects: Project[] = [
       { label: "View on the App Store", href: "https://apps.apple.com/id/app/healder/id6777429044" },
       { label: "healder.my.id", href: "https://healder.my.id" },
     ],
-    stack: ["Swift", "SwiftUI", "Supabase", "REST API", "Git/GitHub"], // TODO: confirm from source code
+    stack: ["Swift", "SwiftUI", "Combine", "Agora (video calls)", "CallKit", "PushKit", "User Notifications", "AVFoundation", "PhotosUI", "Supabase", "REST API"],
     challenge: ["Empower elders with physical limitations to manage their own safety during emergencies, independently."],
     impact: [
       "Testers said their parents need an app like this.",
@@ -154,15 +154,15 @@ export const projects: Project[] = [
     year: "2026",
     role: ["UI/UX Designer"],
     deliverables: ["macOS app"],
-    links: [{ label: "Visit melodash.app", href: "https://www.melodash.app" }],
+    links: [{ label: "Download from melodash.app", href: "https://www.melodash.app" }],
     stack: ["Swift", "Xcode", "SwiftUI", "SwiftData", "AVFoundation", "MusicKit", "Core ML", "Vision", "Accelerate"],
     challenge: [
-      "Push Apple's audio and video frameworks with live microphone and camera input at the same time.",
-      "Karaoke apps only check pitch; we wanted to reward performance and emotion too, with no server.",
+      "Karaoke is a staple of every friends' meet-up, but just singing gets boring fast.",
+      "So we made the face part of the game: players match their expressions to the mood of the song they pick, get a score when it ends, and climb a leaderboard.",
     ],
     impact: [
-      "A dual-signal scoring engine: pitch analysis on the voice and a custom expression classifier on the face, blended live.",
-      "Apple Music, imported songs and synced lyrics on one audio clock.",
+      "Hangouts turn more fun and competitive.",
+      "A flat karaoke session becomes a cheerful battle between friends.",
     ],
     device: "mac",
     images: [
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     role: ["iOS Developer", "UI/UX Designer"],
     deliverables: ["iOS app"],
     links: [{ label: "Try it on TestFlight", href: "https://testflight.apple.com/join/QVH5Snqj" }],
-    stack: [], // TODO: confirm from source code
+    stack: ["Swift", "SwiftUI", "SwiftData", "Combine", "AVFoundation", "MVVM"],
     challenge: [
       "Tetun speakers have few ways to learn English built around Tetun, especially practical everyday words and expressions.",
       "Beginner Tetun learners face the same gap the other way round.",
