@@ -11,7 +11,7 @@ export const person = {
   roles: ["iOS Developer", "UI/UX Designer"],
   email: "herciosilla2803@gmail.com",
   cv: "/Hercio_CV.pdf",
-  photo: "/about/hercio.jpg",
+  photo: "/about/hercio-portrait.jpg",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/herciosilla/" },
     { label: "GitHub", href: "https://github.com/Hercio-Silla" },
@@ -143,6 +143,12 @@ export const projects: Project[] = [
       "Testers said their parents need an app like this.",
       "Their top request was a watchOS version, which is next on our list.",
       "Shipped to the App Store and submitted to Shippaton 2026.",
+    ],
+    device: "iphone",
+    images: [
+      { src: "/projects/healder/1.jpg", alt: "Healder onboarding: choose Elder or Children/Caregiver", w: 600, h: 1304 },
+      { src: "/projects/healder/2.jpg", alt: "Healder daily reminders with the SOS button", w: 600, h: 1304 },
+      { src: "/projects/healder/3.jpg", alt: "Healder profile: emergency call allowance and caregiver code", w: 600, h: 1304 },
     ],
   },
   {

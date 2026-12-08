@@ -17,7 +17,7 @@ export default function AboutPage() {
       <main className="about">
         <section className="about-head">
           <div className="about-photo">
-            <Image src={person.photo} alt={`Photo of ${person.fullName}`} width={640} height={640} priority sizes="220px" />
+            <Image src={person.photo} alt={`Photo of ${person.fullName}`} width={900} height={1200} priority sizes="240px" />
           </div>
           <div>
             <h1>{person.fullName}</h1>
