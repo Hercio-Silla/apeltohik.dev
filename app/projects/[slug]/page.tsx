@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cover from "../../_components/Cover";
+import DeviceFrame from "../../_components/DeviceFrame";
 import Footer from "../../_components/Footer";
 import Header from "../../_components/Header";
 import { projects } from "../../_data/content";
@@ -53,25 +53,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1>{p.title}</h1>
             {p.context && <p className="detail-context">{p.context}</p>}
             <p className="detail-summary">{p.summary}</p>
-            {p.website && (
-              <a className="btn" href={p.website.href} target="_blank" rel="noreferrer">
-                {p.website.label} ↗
-              </a>
-            )}
+            {p.links?.length ? (
+              <div className="detail-links">
+                {p.links.map((l, i) => (
+                  <a key={l.href} className={i === 0 ? "btn" : "text-link"} href={l.href} target="_blank" rel="noreferrer">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
 
         {p.images?.length ? (
-          <section className="gallery">
+          <section className={`gallery gallery-${p.device ?? "ipad"}`}>
             {p.images.map((img) => (
-              <figure key={img.src}>
-                <Image src={img.src} alt={img.alt} width={1600} height={1051} sizes="(max-width: 720px) 100vw, 1080px" />
-              </figure>
+              <DeviceFrame key={img.src} device={p.device ?? "ipad"} {...img} />
             ))}
           </section>
         ) : null}
 
-        {(meta.length > 0 || p.stack?.length) && (
+        {(meta.length > 0 || !!p.stack?.length) && (
           <section className="detail-meta">
             {meta.map((m) => (
               <div key={m.label}>

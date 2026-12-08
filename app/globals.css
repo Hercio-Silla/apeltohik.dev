@@ -118,9 +118,34 @@ a { color: inherit; text-decoration: none; }
 .detail h1 { margin: 0 0 10px; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -.02em; }
 .detail-context { margin: 0 0 14px; font-family: var(--font-pixel); font-size: 13px; color: var(--red); }
 .detail-summary { margin: 0; font-size: 17px; max-width: 60ch; }
-.gallery { display: grid; gap: 20px; padding: 32px 0 0; }
-.gallery figure { margin: 0; border: 3px solid var(--butter); border-radius: 18px; overflow: hidden; line-height: 0; }
-.gallery img { width: 100%; height: auto; }
+.detail-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 24px; }
+.detail-links .btn { margin: 0; }
+.text-link { font-weight: 600; border-bottom: 2px solid var(--red); padding-bottom: 2px; }
+.text-link:hover { color: var(--red); }
+
+/* Screenshots in device frames */
+.gallery { display: grid; gap: 40px; padding: 48px 0 8px; justify-items: center; }
+.gallery-iphone { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.frame { margin: 0; line-height: 0; }
+.frame img { width: 100%; height: auto; display: block; }
+.frame-screen { overflow: hidden; }
+.frame-iphone { position: relative; width: 100%; max-width: 300px; background: var(--marine); border: 3px solid var(--butter);
+  border-radius: 46px; padding: 10px; box-shadow: 0 0 0 6px var(--red); }
+.frame-iphone .frame-screen { border-radius: 36px; }
+.iphone-island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 30%; height: 22px;
+  border-radius: 999px; background: var(--marine); z-index: 1; }
+.frame-ipad { width: 100%; max-width: 940px; background: var(--marine); border: 3px solid var(--butter);
+  border-radius: 34px; padding: 18px; box-shadow: 0 0 0 6px var(--red); }
+.frame-ipad .frame-screen { border-radius: 16px; }
+.frame-mac { width: 100%; max-width: 980px; display: flex; flex-direction: column; align-items: center; }
+.mac-screen { position: relative; width: 88%; background: var(--marine); border: 3px solid var(--butter); border-bottom: 0;
+  border-radius: 22px 22px 0 0; padding: 22px 16px 16px; }
+.mac-screen img { border-radius: 4px; }
+.mac-cam { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%;
+  background: var(--butter); }
+.mac-base { width: 100%; height: 22px; background: var(--red); border-radius: 4px 4px 16px 16px; position: relative; }
+.mac-base::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 16%; height: 8px;
+  background: var(--marine); border-radius: 0 0 10px 10px; }
 .detail h2 { margin: 0 0 10px; font-family: var(--font-pixel); font-size: 15px; font-weight: 400; letter-spacing: .04em; color: var(--red); }
 .detail ul { margin: 0; padding-left: 18px; }
 .detail li { margin-bottom: 4px; }
@@ -133,10 +158,10 @@ a { color: inherit; text-decoration: none; }
 
 /* About */
 .about { max-width: 1080px; margin: 0 auto; padding: 48px var(--pad) 96px; }
-.about-head { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start;
+.about-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start;
   border: 3px solid var(--red); border-radius: 24px; padding: 32px; }
-.about-avatar { background: var(--red); border-radius: 18px; padding: 20px 24px 12px; }
-.about-avatar svg { width: 100%; height: auto; display: block; }
+.about-photo { border-radius: 50%; overflow: hidden; border: 4px solid var(--butter); box-shadow: 0 0 0 6px var(--red); line-height: 0; }
+.about-photo img { width: 100%; height: auto; }
 .about h1 { margin: 0; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.02em; }
 .about-title { margin: 8px 0 2px; font-weight: 700; color: var(--red); font-size: 18px; }
 .about-loc { margin: 0 0 18px; font-size: 15px; }
@@ -192,7 +217,12 @@ a { color: inherit; text-decoration: none; }
   .detail-cover { width: 60%; }
   .detail-meta, .detail-story { grid-template-columns: 1fr; }
   .about-head { grid-template-columns: 1fr; padding: 20px; }
-  .about-avatar { width: 140px; }
+  .about-photo { width: 160px; }
+  .gallery-iphone { grid-template-columns: 1fr; }
+  .frame-iphone { max-width: 260px; }
+  .frame-ipad { padding: 10px; border-radius: 22px; }
+  .mac-screen { padding: 14px 8px 8px; border-radius: 14px 14px 0 0; }
+  .mac-base { height: 14px; }
   .entry { grid-template-columns: 1fr; gap: 6px; }
   .proj-list a { grid-template-columns: 1fr auto; }
   .proj-list a span:not(.arrow) { grid-column: 1; }

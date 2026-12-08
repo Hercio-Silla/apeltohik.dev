@@ -11,6 +11,7 @@ export const person = {
   roles: ["iOS Developer", "UI/UX Designer"],
   email: "herciosilla2803@gmail.com",
   cv: "/Hercio_CV.pdf",
+  photo: "/about/hercio.jpg",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/herciosilla/" },
     { label: "GitHub", href: "https://github.com/Hercio-Silla" },
@@ -64,6 +65,8 @@ export const about = {
   ],
 };
 
+export type Device = "iphone" | "ipad" | "mac";
+
 export type Project = {
   slug: string;
   title: string;
@@ -75,11 +78,12 @@ export type Project = {
   year?: string;
   role?: string[];
   deliverables?: string[];
-  website?: { label: string; href: string };
+  links?: { label: string; href: string }[]; // first one is the red button
   stack?: string[];
   challenge?: string[];
   impact?: string[];
-  images?: { src: string; alt: string }[];
+  device?: Device; // frame used for the screenshots
+  images?: { src: string; alt: string; w: number; h: number }[];
 };
 
 export const projects: Project[] = [
@@ -94,8 +98,11 @@ export const projects: Project[] = [
     context: "Team project · Apple Developer Academy @ BINUS",
     year: "2026",
     role: ["UI/UX Designer"],
-    deliverables: ["iOS app", "Sensor kit"],
-    website: { label: "View on the App Store", href: "https://apps.apple.com/id/app/kotek/id6803080731" },
+    deliverables: ["iOS & iPadOS app", "Sensor kit"],
+    links: [
+      { label: "View on the App Store", href: "https://apps.apple.com/id/app/kotek/id6803080731" },
+      { label: "kotek.app", href: "https://www.kotek.app" },
+    ],
     stack: ["Swift", "SwiftUI", "AVFoundation", "Speech", "Foundation Models", "Core Bluetooth", "Supabase", "ESP32 + Arduino", "Figma", "Sketch", "Miro"],
     challenge: [
       "Kotekan needs two players: polos and sangsih only make the melody together.",
@@ -105,40 +112,50 @@ export const projects: Project[] = [
       "Partner playback in your own gangsa's sound, falling-note guidance and stroke feedback build confidence before rehearsal.",
       "Testers found it genuinely helpful: it shows them how to play, and the sensor confirms whether they hit the right keys.",
     ],
+    device: "ipad",
     images: [
-      { src: "/projects/kotek/play.jpg", alt: "Kotek play screen with falling notes over the gangsa keys" },
-      { src: "/projects/kotek/setup.jpg", alt: "Kotek setup screen for recording your gangsa" },
+      { src: "/projects/kotek/play.jpg", alt: "Kotek play screen with falling notes over the gangsa keys", w: 1600, h: 1051 },
+      { src: "/projects/kotek/setup.jpg", alt: "Kotek setup screen for recording your gangsa", w: 1600, h: 1051 },
     ],
   },
   {
     slug: "healder",
     title: "Healder",
-    short: "Daily reminders and emergency help for elders and their caregivers.",
+    short: "Connects parents and their children to manage health reminders and stay in touch through video calls.",
     summary:
-      "An iOS app that supports elders and caregivers with daily reminders and emergency assistance. Shipped to the App Store and submitted to Shippaton 2026.",
+      "An iOS app that connects elderly parents with their children. Families manage health reminders together, stay in touch through video calls, and elders get help fast in an emergency.",
     cover: "red",
     icon: "heart",
     context: "Team project · Apple Developer Academy @ BINUS",
     year: "2026",
     role: ["iOS Developer"],
     deliverables: ["iOS app"],
-    stack: ["Swift", "SwiftUI", "Supabase", "REST API", "Git/GitHub"],
-    impact: ["Shipped to the App Store.", "Submitted to Shippaton 2026."],
+    links: [
+      { label: "View on the App Store", href: "https://apps.apple.com/id/app/healder/id6777429044" },
+      { label: "healder.my.id", href: "https://healder.my.id" },
+    ],
+    stack: ["Swift", "SwiftUI", "Supabase", "REST API", "Git/GitHub"], // TODO: confirm from source code
+    challenge: ["Empower elders with physical limitations to manage their own safety during emergencies, independently."],
+    impact: [
+      "Testers said their parents need an app like this.",
+      "Their top request was a watchOS version, which is next on our list.",
+      "Shipped to the App Store and submitted to Shippaton 2026.",
+    ],
   },
   {
     slug: "melodash",
     title: "Melodash",
-    short: "A couch-multiplayer singing battle that scores how you feel a song.",
+    short: "A karaoke battle that scores how well your face matches the feeling of the song.",
     summary:
-      "A couch-multiplayer singing battle for the Mac that scores how you feel a song, not just whether you hit the notes. Live pitch tracking and a custom Core ML expression model run entirely on-device.",
+      "A couch-multiplayer karaoke battle for the Mac. It combines real-time camera processing, Vision face tracking and a Core ML classifier to score how well a singer's expressions match the emotion of the song, alongside their pitch.",
     cover: "butter",
     icon: "mic",
     context: "Team project · Apple Developer Academy @ BINUS",
     year: "2026",
-    role: [], // TODO: your role on Melodash
-    deliverables: ["macOS app", "Custom ML model", "Marketing website"],
-    website: { label: "Visit melodash.app", href: "https://www.melodash.app" },
-    stack: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Accelerate", "Vision", "Core ML", "Create ML", "MusicKit"],
+    role: ["UI/UX Designer"],
+    deliverables: ["macOS app"],
+    links: [{ label: "Visit melodash.app", href: "https://www.melodash.app" }],
+    stack: ["Swift", "Xcode", "SwiftUI", "SwiftData", "AVFoundation", "MusicKit", "Core ML", "Vision", "Accelerate"],
     challenge: [
       "Push Apple's audio and video frameworks with live microphone and camera input at the same time.",
       "Karaoke apps only check pitch; we wanted to reward performance and emotion too, with no server.",
@@ -147,19 +164,40 @@ export const projects: Project[] = [
       "A dual-signal scoring engine: pitch analysis on the voice and a custom expression classifier on the face, blended live.",
       "Apple Music, imported songs and synced lyrics on one audio clock.",
     ],
+    device: "mac",
+    images: [
+      { src: "/projects/melodash/1.jpg", alt: "Melodash title screen in a spaceship cockpit", w: 1600, h: 998 },
+      { src: "/projects/melodash/2.jpg", alt: "Melodash player setup: choose your avatar", w: 1600, h: 995 },
+      { src: "/projects/melodash/3.jpg", alt: "Melodash song browser: It's time to shine", w: 1600, h: 991 },
+    ],
   },
   {
-    slug: "lian-lafaek",
-    title: "Lian Lafaek",
-    short: "Learn Tetun or English with Lafaek, the crocodile.",
+    slug: "lafaek",
+    title: "Lafaek",
+    short: "Helps Timorese learn and practise English words and phrases through Tetun, and the other way round.",
     summary:
-      "A Tetun–English learning app that helps Timorese users learn English and foreigners learn Tetun, built with User-Centred Design and user testing.",
+      "An iOS app for learning practical, everyday English through Tetun, and Tetun through English. Lessons, flashcards with audio and quick practice quizzes, guided by Lafaek the crocodile.",
     cover: "marine",
     icon: "croc",
-    context: "Final year project · Universitas Dian Nuswantoro",
-    year: "2025",
-    role: ["iOS Developer"],
+    context: "Solo project",
+    year: "2026",
+    role: ["iOS Developer", "UI/UX Designer"],
     deliverables: ["iOS app"],
-    stack: ["Swift", "SwiftUI", "User-Centred Design", "User Acceptance Testing"],
+    links: [{ label: "Try it on TestFlight", href: "https://testflight.apple.com/join/QVH5Snqj" }],
+    stack: [], // TODO: confirm from source code
+    challenge: [
+      "Tetun speakers have few ways to learn English built around Tetun, especially practical everyday words and expressions.",
+      "Beginner Tetun learners face the same gap the other way round.",
+    ],
+    impact: [
+      "Testers showed they could actually learn English or Tetun this way.",
+      "They found it helpful because they learn through a language they already know: Tetun.",
+    ],
+    device: "iphone",
+    images: [
+      { src: "/projects/lafaek/1.jpg", alt: "Lafaek flashcard: husband, with a Listen button", w: 600, h: 1304 },
+      { src: "/projects/lafaek/2.jpg", alt: "Lafaek lessons path: Greetings, Introductions, Family", w: 600, h: 1304 },
+      { src: "/projects/lafaek/3.jpg", alt: "Lafaek practice quiz in Tetun", w: 600, h: 1304 },
+    ],
   },
 ];

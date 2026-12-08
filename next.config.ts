@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/design", destination: "/", permanent: false },
       { source: "/ios", destination: "/", permanent: false },
+      { source: "/projects/lian-lafaek", destination: "/projects/lafaek", permanent: true },
     ];
   },
 };

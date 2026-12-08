@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../_components/Footer";
 import Header from "../_components/Header";
-import Sprite from "../_components/Sprite";
-import { IDLE } from "../_components/pixels";
+import Image from "next/image";
 import { about, person, projects } from "../_data/content";
 
 export const metadata: Metadata = {
@@ -17,8 +16,8 @@ export default function AboutPage() {
       <Header />
       <main className="about">
         <section className="about-head">
-          <div className="about-avatar">
-            <Sprite rows={IDLE} />
+          <div className="about-photo">
+            <Image src={person.photo} alt={`Photo of ${person.fullName}`} width={640} height={640} priority sizes="220px" />
           </div>
           <div>
             <h1>{person.fullName}</h1>
